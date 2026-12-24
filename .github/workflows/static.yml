@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go to V2Steam</title>
+<style>
+  html,body{margin:0;height:100%;background:#171d25;font-family:"Motiva Sans","Segoe UI",Arial,sans-serif}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
+       background:radial-gradient(ellipse at top,#2a475e 0,#171d25 70%)}
+  button{font:600 20px inherit;font-family:inherit;color:#fff;background:linear-gradient(#1a9fff,#1478c8);border:0;border-radius:4px;
+         padding:16px 38px;cursor:pointer;box-shadow:0 4px 14px #0008}
+  button:hover{filter:brightness(1.12)}
+  button:active{transform:translateY(1px)}
+  small{color:#8f98a0;font-size:13px}
+  small a{color:#1a9fff}
+</style>
+</head>
+<body>
+  <button id="go" type="button">Go to V2Steam</button>
+  <small id="hint" hidden>If nothing opened, <a id="lnk" href="https://v2steam.vercel.app/" target="_blank" rel="noopener">click here</a>.</small>
+<script>
+  // Change this if your address ever changes (add ?nocloak=1 to skip the about:blank launcher).
+  var SITE = "https://v2steam.vercel.app/";
+  document.getElementById("go").addEventListener("click", function () {
+    var w = window.open(SITE, "_blank", "noopener");
+    if (!w) document.getElementById("hint").hidden = false;   // popup blocked: show a plain link instead
+  });
+</script>
+</body>
+</html>
